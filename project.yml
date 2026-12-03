@@ -1,0 +1,77 @@
+# Generate the Xcode project with:  brew install xcodegen && xcodegen
+name: PortaMac
+options:
+  bundleIdPrefix: io.github.sanketsriv22.portamac
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    # Set your Apple team ID here (or pick it in Xcode › Signing & Capabilities).
+    DEVELOPMENT_TEAM: ""
+    PM_BUNDLE_PREFIX: io.github.sanketsriv22.portamac
+targets:
+  PortaMac:
+    type: application
+    platform: iOS
+    sources:
+      - PortaMacClient
+      - Shared
+    scheme: {}
+    info:
+      path: PortaMacClient/Info.plist
+      properties:
+        CFBundleDisplayName: PortaMac
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UIRequiresFullScreen: false
+        UIStatusBarHidden: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+          - UIInterfaceOrientationPortraitUpsideDown
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+          - UIInterfaceOrientationPortraitUpsideDown
+        NSLocalNetworkUsageDescription: PortaMac connects to your Mac to show its screen and send trackpad and keyboard input.
+        NSPhotoLibraryAddUsageDescription: Save screenshots and recordings of your Mac.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(PM_BUNDLE_PREFIX).client
+        TARGETED_DEVICE_FAMILY: "1,2"
+  PortaMacHost:
+    type: application
+    platform: macOS
+    sources:
+      - PortaMacHost
+      - Shared
+    scheme: {}
+    info:
+      path: PortaMacHost/Info.plist
+      properties:
+        CFBundleDisplayName: PortaMac Host
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+        NSAppleEventsUsageDescription: PortaMac uses this to mute and unmute your Mac from your phone.
+    entitlements:
+      path: PortaMacHost/PortaMacHost.entitlements
+      properties:
+        com.apple.security.app-sandbox: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(PM_BUNDLE_PREFIX).host
+        ENABLE_HARDENED_RUNTIME: NO

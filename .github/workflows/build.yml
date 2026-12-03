@@ -1,0 +1,20 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen
+      - name: Build Mac host
+        run: xcodebuild -project PortaMac.xcodeproj -target PortaMacHost -configuration Debug CODE_SIGNING_ALLOWED=NO build
+      - name: Build iPhone app
+        run: xcodebuild -project PortaMac.xcodeproj -target PortaMac -configuration Debug -sdk iphoneos CODE_SIGNING_ALLOWED=NO build

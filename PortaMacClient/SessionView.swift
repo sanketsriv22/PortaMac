@@ -5,6 +5,18 @@
 import SwiftUI
 import UIKit
 
+/// iPhone Duo display geometry (Apple tech specs, 2026):
+///   outer 5.4" — 1398 × 2034 px @3x ≈ 466 × 678 pt  → folded
+///   inner 7.6" — 1878 × 2670 px @3x ≈ 626 × 890 pt  → unfolded
+/// The short side cleanly separates the two screens.
+enum DuoLayout {
+    static let foldedShortSideMax: CGFloat = 550
+
+    static func isFolded(_ size: CGSize) -> Bool {
+        min(size.width, size.height) < foldedShortSideMax
+    }
+}
+
 struct CanvasRepresentable: UIViewRepresentable {
     let session: RemoteSession
     let mode: InputMode
@@ -50,7 +62,7 @@ struct SessionView: View {
 
     var body: some View {
         GeometryReader { geo in
-            let compact = min(geo.size.width, geo.size.height) < 500   // folded / outer display
+            let compact = DuoLayout.isFolded(geo.size)   // outer screen = folded
             let mode = modeOverride ?? (compact ? .trackpad : .touch)
 
             ZStack {

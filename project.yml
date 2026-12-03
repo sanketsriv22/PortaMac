@@ -40,17 +40,12 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
           - UIInterfaceOrientationPortraitUpsideDown
-        UISupportedInterfaceOrientations~ipad:
-          - UIInterfaceOrientationPortrait
-          - UIInterfaceOrientationLandscapeLeft
-          - UIInterfaceOrientationLandscapeRight
-          - UIInterfaceOrientationPortraitUpsideDown
         NSLocalNetworkUsageDescription: PortaMac connects to your Mac to show its screen and send trackpad and keyboard input.
         NSPhotoLibraryAddUsageDescription: Save screenshots and recordings of your Mac.
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(PM_BUNDLE_PREFIX).client
-        TARGETED_DEVICE_FAMILY: "1,2"
+        TARGETED_DEVICE_FAMILY: "1"   # iPhone only — built for iPhone Duo
   PortaMacHost:
     type: application
     platform: macOS

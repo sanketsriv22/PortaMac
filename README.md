@@ -2,7 +2,7 @@
 
 **Your Mac, in your hand. Free and open source.**
 
-PortaMac turns your iPhone into a live screen, trackpad and keyboard for your Mac. It connects straight to your Mac over [Tailscale](https://tailscale.com), so it works from anywhere with no port forwarding, no cloud relay and no account. It's built for the foldable **iPhone Duo**: folded, the outer screen is a trackpad; unfolded, the inner screen shows your Mac and you touch it directly.
+PortaMac turns your iPhone into a live screen, trackpad and keyboard for your Mac. It connects straight to your Mac over [Tailscale](https://tailscale.com), so it works from anywhere with no port forwarding, no cloud relay and no account. **Made for iPhone Duo.** Folded, the 5.4" outer screen is a trackpad. Unfold it and the 7.6" inner screen shows your Mac, which you touch directly. The app switches modes the moment you fold or unfold. It runs on other iPhones too, but the Duo is the target.
 
 > ⚠️ **Status: early, not yet tested on hardware.** The first version was written before it was ever compiled. Expect a round of build fixes.
 

@@ -82,7 +82,7 @@ final class InputInjector {
     func releaseAll() {
         for b in buttonsDown { button(b, down: false, clickCount: 1) }
         for (code, flag) in Self.modifierKeys where heldFlags.contains(flag) {
-            key(code: code, down: false, flags: [])
+            key(code: code, down: false, flags: 0)
         }
         heldFlags = []
     }
